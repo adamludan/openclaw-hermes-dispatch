@@ -221,3 +221,69 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ==================================================
+# OpenClaw Hermes Dispatch - Project Specific
+# ==================================================
+
+# API Keys and secrets
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+*.secret
+*credentials*.json
+*secrets*.json
+auth.json
+worker.env
+
+# Local runtime configuration
+config.local.*
+targets.json
+local-targets.json
+manifest.local.*
+manifest9.local
+openclaw.json
+config.yaml
+
+# Task ledger and runtime databases
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.sqlite3-*
+
+# Runtime logs and audit data
+*.jsonl
+*.log.*
+audit/
+logs/
+sessions/
+
+# Runtime state and backups
+backups/
+runtime/
+state/
+tmp/
+*.bak
+*.bak.*
+*.pristine
+
+# Local deployment artifacts
+*.pid
+*.sock
+*.socket
+*.lock
+
+# Private test evidence
+test-results/
+evidence/
+plans/*/results.json
+plans/*/targets.json
+
+# Local machine configuration
+.ssh/
+.tailscale/
