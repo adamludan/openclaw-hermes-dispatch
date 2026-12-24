@@ -127,7 +127,7 @@ export P2B_PRIMARY_UPSTREAM="http://127.0.0.1:$MOCK_PORT/v1"
 export P2B_BACKUP_UPSTREAM="http://127.0.0.1:$MOCK_PORT/v1"
 export P2B_PRIMARY_PIN=""
 export P2B_BACKUP_PIN=""
-export P2B_CAPABILITY_SECRET="p2b_trial_secret_2026"
+export P2B_CAPABILITY_SECRET="your-capability-secret-here"
 mkdir -p "$P2B_STATE_DIR"
 ip netns exec "$GW_NETNS" python3 "$INSTALL_DIR/gateway/gateway_server.py" &
 GW_PID=$!
@@ -149,7 +149,7 @@ from provider_gateway import ProviderGateway
 gw = ProviderGateway('$P2B_STATE_DIR', cap=5,
     primary_upstream='http://127.0.0.1:$MOCK_PORT/v1',
     backup_upstream='http://127.0.0.1:$MOCK_PORT/v1',
-    capability_secret='p2b_trial_secret_2026')
+    capability_secret='your-capability-secret-here')
 import hashlib, time
 token = gw.issue_capability('primary', 'ltid1', 'tid1', 'w1', 'agnes', 'agnes-3.0-flash', expires_at=int(time.time())+3600)
 print(token)
@@ -180,7 +180,7 @@ from provider_gateway import ProviderGateway
 gw = ProviderGateway('$P2B_STATE_DIR', cap=5,
     primary_upstream='http://127.0.0.1:$MOCK_PORT/v1',
     backup_upstream='http://127.0.0.1:$MOCK_PORT/v1',
-    capability_secret='p2b_trial_secret_2026')
+    capability_secret='your-capability-secret-here')
 import time
 token = gw.issue_capability('backup', 'ltid1', 'tid2', 'w1', 'sensenova', 'sensenova-6.9-flash', expires_at=int(time.time())+3600)
 print(token)
@@ -241,7 +241,7 @@ from provider_gateway import ProviderGateway
 gw = ProviderGateway('$P2B_STATE_DIR', cap=5,
     primary_upstream='http://127.0.0.1:$MOCK_PORT/v1',
     backup_upstream='http://127.0.0.1:$MOCK_PORT/v1',
-    capability_secret='p2b_trial_secret_2026')
+    capability_secret='your-capability-secret-here')
 import time
 token = gw.issue_capability('primary', 'ltid1', 'tid_bulk_$i', 'w1', 'agnes', 'agnes-3.0-flash', expires_at=int(time.time())+3600)
 print(token)
@@ -265,7 +265,7 @@ from provider_gateway import ProviderGateway
 gw = ProviderGateway('$P2B_STATE_DIR', cap=5,
     primary_upstream='http://127.0.0.1:$MOCK_PORT/v1',
     backup_upstream='http://127.0.0.1:$MOCK_PORT/v1',
-    capability_secret='p2b_trial_secret_2026')
+    capability_secret='your-capability-secret-here')
 import time
 token = gw.issue_capability('primary', 'ltid1', 'tid_7', 'w1', 'agnes', 'agnes-3.0-flash', expires_at=int(time.time())+3600)
 print(token)

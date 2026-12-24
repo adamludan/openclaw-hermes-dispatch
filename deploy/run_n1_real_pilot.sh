@@ -4,16 +4,16 @@
 
 set -e
 
-KEY="/root/.openclaw/workspace/downloads/1a298772-46c2-8ca3-8000-0000589cbaad_telecom.pem"
-TS_IP="100.104.188.93"
+KEY="path/to/your/ssh-key.pem"
+TS_IP="your-tokyo-tailscale-ip"
 RC_DIR="/opt/rc1f_gateway"
 STATE_DIR="$RC_DIR/state_n1"
 PYTHON="/root/.hermes/tools/python-3.14.9+20261021-linux-x64/bin/python3"
 
 AGNES_API="https://apihub.agnes-ai.com"
-AGNES_KEY="sk-Qa85mR01yOzShu5G3r05UDMSPqwKvKDvWO6NQI3ZZNxEWbCW"
+AGNES_KEY="sk-YOUR_AGNES_API_KEY_HERE"
 AGNES_PIN="104.18.18.62,104.18.19.62,2606:4700::6812:123e,2606:4700::133e"
-SECRET="rc1f_n1_pilot"
+SECRET="your-capability-secret-here"
 GW_PORT=19090
 
 echo "=== Step 0: Stop systemd RC service ==="

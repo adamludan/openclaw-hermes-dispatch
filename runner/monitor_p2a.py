@@ -1,6 +1,6 @@
 import json, subprocess, time, sys
-KEY='/root/.openclaw/workspace/downloads/1a298772-46c2-8ca3-8000-0000589cbaad_telecom.pem'
-SSH=['ssh','-i',KEY,'-o','IdentitiesOnly=yes','-o','BatchMode=yes','-o','ConnectTimeout=10','root@100.104.188.93']
+KEY='path/to/your/ssh-key.pem'
+SSH=['ssh','-i',KEY,'-o','IdentitiesOnly=yes','-o','BatchMode=yes','-o','ConnectTimeout=10','root@your-tokyo-tailscale-ip']
 SD='/var/lib/command-worker/p2a_real_w5d3052740a11'
 CMD='python3 -B /opt/command-worker-ops/p2a_real/p2a_remote_setup.py status --state-dir '+SD
 last=None; t0=time.time()

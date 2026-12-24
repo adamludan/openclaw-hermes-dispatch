@@ -6,8 +6,8 @@ Read-only observation of Shadow Gateway + Production Hermes.
 """
 import subprocess, json, time, os, socket, sys
 
-TS_IP = "100.104.188.93"
-KEY = "/root/.openclaw/workspace/downloads/1a298772-46c2-8ca3-8000-0000589cbaad_telecom.pem"
+TS_IP = "your-tokyo-tailscale-ip"
+KEY = "path/to/your/ssh-key.pem"
 OUT_FILE = "/tmp/shadow_observation.jsonl"
 DURATION_HOURS = 24
 INTERVAL_SEC = 300  # 5 minutes

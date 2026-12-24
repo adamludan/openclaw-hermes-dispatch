@@ -13,8 +13,8 @@ AGNES_API = "https://apihub.agnes-ai.com"
 SENSENOVA_API = "https://token.sensenova.cn"
 AGNES_PIN = "104.18.18.62,104.18.19.62,2606:4700::6812:123e,2606:4700::6812:133e"
 SENSENOVA_PIN = "180.184.249.196"
-AGNES_KEY = "sk-Qa85mR01yOzShu5G3r05UDMSPqwKvKDvWO6NQI3ZZNxEWbCW"
-SENSENOVA_KEY = "sk-ossmoLqRtmmKTj5PvYQVa2JmH5WSabdX"
+AGNES_KEY = "sk-YOUR_AGNES_API_KEY_HERE"
+SENSENOVA_KEY = "sk-YOUR_SENSENOVA_API_KEY_HERE"
 
 results = []; metrics = {}; alerts = []
 def log(m): print(f"[{time.strftime('%H:%M:%S')}] {m}", flush=True)

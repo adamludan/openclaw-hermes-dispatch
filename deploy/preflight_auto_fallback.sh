@@ -3,8 +3,8 @@
 # Read-only checks only. No deployment, no model calls.
 
 set -e
-SSH_KEY="/root/.openclaw/workspace/downloads/1a298772-46c2-8ca3-8000-0000589cbaad_telecom.pem"
-HOST="root@100.104.188.93"
+SSH_KEY="path/to/your/ssh-key.pem"
+HOST="root@your-tokyo-tailscale-ip"
 REMOTE_DIR="/opt/p2b_gateway/gateway"
 
 echo "=== P2-B Real Auto-Fallback Pre-Flight ==="
