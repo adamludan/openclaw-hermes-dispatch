@@ -5,7 +5,7 @@
 set -e
 
 KEY="path/to/your/ssh-key.pem"
-TS_IP="your-tokyo-tailscale-ip"
+TS_IP="hermes-agent-1-ip"
 RC_DIR="/opt/rc1f_gateway"
 STATE_DIR="$RC_DIR/state_n1"
 PYTHON="/root/.hermes/tools/python-3.14.9+20261021-linux-x64/bin/python3"

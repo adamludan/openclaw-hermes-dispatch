@@ -17,7 +17,7 @@ import shlex
 import subprocess
 import sys
 
-REMOTE_HOST = "ubuntu@your-shanghai-ip"
+REMOTE_HOST = "ubuntu@hermes-agent-2-ip"
 REMOTE_ROOT = "/home/ubuntu/.hermes/sidecar/openclaw-reflect"
 LOCAL_ROOT = pathlib.Path("/root/.openclaw/workspace")
 OUT_ROOT = LOCAL_ROOT / "daily-ops" / "hermes_sidecar"

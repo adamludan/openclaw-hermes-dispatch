@@ -6,7 +6,7 @@ Read-only observation of Shadow Gateway + Production Hermes.
 """
 import subprocess, json, time, os, socket, sys
 
-TS_IP = "your-tokyo-tailscale-ip"
+TS_IP = "hermes-agent-1-ip"
 KEY = "path/to/your/ssh-key.pem"
 OUT_FILE = "/tmp/shadow_observation.jsonl"
 DURATION_HOURS = 24

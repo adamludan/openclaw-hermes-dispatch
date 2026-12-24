@@ -1,6 +1,6 @@
 import json, subprocess, time, sys
 KEY='path/to/your/ssh-key.pem'
-SSH=['ssh','-i',KEY,'-o','IdentitiesOnly=yes','-o','BatchMode=yes','-o','ConnectTimeout=10','root@your-tokyo-tailscale-ip']
+SSH=['ssh','-i',KEY,'-o','IdentitiesOnly=yes','-o','BatchMode=yes','-o','ConnectTimeout=10','root@hermes-agent-1-ip']
 SD='/var/lib/command-worker/p2a_real_w5d3052740a11'
 CMD='python3 -B /opt/command-worker-ops/p2a_real/p2a_remote_setup.py status --state-dir '+SD
 last=None; t0=time.time()

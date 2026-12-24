@@ -4,7 +4,7 @@
 
 set -e
 SSH_KEY="path/to/your/ssh-key.pem"
-HOST="root@your-tokyo-tailscale-ip"
+HOST="root@hermes-agent-1-ip"
 REMOTE_DIR="/opt/p2b_gateway/gateway"
 
 echo "=== P2-B Real Auto-Fallback Pre-Flight ==="
