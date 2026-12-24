@@ -1,0 +1,30 @@
+# P2-B Independent Hermes Config Template — P0 Revision 2
+# DO NOT modify existing Hermes config. This is a NEW file for P2-B test instance.
+# Location: /opt/p2b_gateway/hermes/config.yaml
+#
+# Providers route through Gateway (http://gw:9090/v1) — NOT direct Provider URLs.
+# nft rules in worker netns DROP direct Provider access.
+
+providers:
+  agnes:
+    api: http://10.200.0.1:9090/v1          # → Gateway (veth peer IP in p2b_gw netns)
+    key_env: AGNES_API_KEY                   # API key from env, not in file
+    transport: chat_completions
+    default_model: agnes-3.0-flash
+
+  sensenova:
+    api: http://10.200.0.1:9090/v1          # → Gateway (same Gateway, role=backup)
+    key_env: SENSENOVA_API_KEY               # API key from env, not in file
+    transport: chat_completions
+    default_model: sensenova-6.9-flash
+
+# Gateway routing: role header determines primary/backup
+# Hermes sends X-P2B-Role: primary (for agnes) or backup (for sensenova)
+# Hermes sends X-P2B-Ltid and X-P2B-Tid from task context
+# Hermes sends X-P2B-Capability: HMAC-SHA256(role:ltid:tid, secret)
+
+# P0-Rev2-3: Capability secret from env, NOT in config file
+# P2B_CAPABILITY_SECRET env var required for trusted role binding
+
+# No direct Provider URLs in this config — all traffic goes through Gateway
+# nft rules ensure Worker cannot bypass Gateway to reach Provider IPs directly

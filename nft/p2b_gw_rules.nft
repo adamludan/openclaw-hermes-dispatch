@@ -1,0 +1,66 @@
+#!/usr/sbin/nft -f
+# P2-B Gateway netns nft rules — P0 Revision 2
+# Correct IPv4/IPv6 family separation (P0-Rev2-1)
+# Gateway egress: ONLY approved Provider IP:443, DNS to specified resolvers
+# Default DROP for all other egress
+
+# === IPv4 Rules ===
+table inet p2b_gw_egress {
+    chain output {
+        type filter hook output priority 0; policy drop;  # Default DROP
+
+        # Allow loopback (output chain: match outgoing interface)
+        oifname "lo" counter accept
+
+        # Allow established/related
+        ct state established,related counter accept
+
+        # P0-Rev2-1: IPv4 — SenseNova (backup upstream)
+        ip daddr 180.184.249.196 tcp dport 443 counter accept
+
+        # P0-Rev2-5: DNS — only specified resolvers (IPv4)
+        # Replace with actual resolver IPs from P2B_DNS_RESOLVERS
+        # Example: ip daddr 127.0.0.1 udp dport 53 counter accept
+        # Example: ip daddr 127.0.0.1 tcp dport 53 counter accept
+
+        # Allow Gateway veth peer (worker → gateway, for return traffic)
+        # ct state established,related handles return traffic
+
+        # Explicitly DROP known non-approved IPv4 addresses
+        # (redundant with policy drop, but explicit for audit)
+    }
+
+    chain input {
+        type filter hook input priority 0; policy accept;
+        # Allow responses from approved Provider IPs
+        ct state established,related counter accept
+    }
+}
+
+# === IPv6 Rules ===
+table ip6 p2b_gw_egress6 {
+    chain output {
+        type filter hook output priority 0; policy drop;  # Default DROP
+
+        # Allow loopback (output chain: match outgoing interface)
+        oifname "lo" counter accept
+
+        # Allow established/related
+        ct state established,related counter accept
+
+        # P0-Rev2-1: IPv6 — Agnes (primary upstream)
+        ip6 daddr 2606:4700::6812:133e tcp dport 443 counter accept
+        ip6 daddr 2606:4700::6812:123e tcp dport 443 counter accept
+
+        # P0-Rev2-5: DNS — only specified resolvers (IPv6)
+        # Example: ip6 daddr ::1 udp dport 53 counter accept
+        # Example: ip6 daddr ::1 tcp dport 53 counter accept
+
+        # Explicitly DROP all other IPv6 egress (default policy drop)
+    }
+
+    chain input {
+        type filter hook input priority 0; policy accept;
+        ct state established,related counter accept
+    }
+}

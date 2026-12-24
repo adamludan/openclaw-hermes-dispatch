@@ -1,0 +1,70 @@
+#!/usr/sbin/nft -f
+# P2-B Worker netns nft rules — P0 Revision 2
+# Correct IPv4/IPv6 family separation (P0-Rev2-1)
+# Worker egress: ONLY Gateway veth IP, DNS to specified resolvers
+# Default DROP for all other egress (blocks direct Provider access)
+
+# Gateway veth IP (in p2b_gw netns) — worker connects to this
+# Replace GW_VETH_IP with actual IP assigned to veth0 in p2b_gw netns
+# Example: 10.200.0.1/24
+
+GW_VETH_IP="10.200.0.1"
+
+# === IPv4 Rules ===
+table inet p2b_worker_egress {
+    chain output {
+        type filter hook output priority 0; policy drop;  # Default DROP
+
+        # Allow loopback (output chain: match outgoing interface)
+        oifname "lo" counter accept
+
+        # Allow established/related
+        ct state established,related counter accept
+
+        # Allow Gateway (veth peer) — HTTP to port 9090
+        ip daddr $GW_VETH_IP tcp dport 9090 counter accept
+
+        # P0-Rev2-5: DNS — only specified resolvers (IPv4)
+        # Worker may need DNS for Gateway hostname resolution
+        # Example: ip daddr 127.0.0.1 udp dport 53 counter accept
+        # Example: ip daddr 127.0.0.1 tcp dport 53 counter accept
+
+        # P0-Rev2-1: Explicitly DROP known Provider IPv4 addresses
+        # (redundant with policy drop, but explicit for audit)
+        ip daddr 180.184.249.196 counter drop
+
+        # All other IPv4 egress DROP (default policy)
+    }
+
+    chain input {
+        type filter hook input priority 0; policy accept;
+        ct state established,related counter accept
+    }
+}
+
+# === IPv6 Rules ===
+table ip6 p2b_worker_egress6 {
+    chain output {
+        type filter hook output priority 0; policy drop;  # Default DROP
+
+        # Allow loopback (output chain: match outgoing interface)
+        oifname "lo" counter accept
+
+        # Allow established/related
+        ct state established,related counter accept
+
+        # Allow Gateway (veth peer) — IPv6
+        # If GW_VETH_IP is IPv6, add: ip6 daddr <gw_veth_ipv6> tcp dport 9090 counter accept
+
+        # P0-Rev2-1: Explicitly DROP known Provider IPv6 addresses
+        ip6 daddr 2606:4700::6812:133e counter drop
+        ip6 daddr 2606:4700::6812:123e counter drop
+
+        # All other IPv6 egress DROP (default policy)
+    }
+
+    chain input {
+        type filter hook input priority 0; policy accept;
+        ct state established,related counter accept
+    }
+}
