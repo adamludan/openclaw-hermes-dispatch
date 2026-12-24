@@ -1,4 +1,4 @@
-# openclaw-hermes-dispatch
+# hermes-dispatch-gateway
 
 Cost-efficient multi-agent orchestration for OpenClaw and Hermes, featuring intelligent model routing, secure task delegation, and usage-aware execution.
 
